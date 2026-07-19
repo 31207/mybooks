@@ -1,0 +1,64 @@
+# ============================================================
+# book.toml — mdBook 项目配置文件
+# 文档参考: https://rust-lang.github.io/mdBook/format/configuration/index.html
+# ============================================================
+
+[book]
+# --- 书籍基本信息 ---
+# 书名，会显示在 HTML 页面标题栏和侧边栏顶部
+title = "mdBook 演示手册"
+# 作者列表，可写多个；会显示在页脚或 meta 标签中
+authors = ["dustwind"]
+# 书籍语言，用于 HTML lang 属性、搜索索引等
+language = "zh-CN"
+# 构建时使用的源文件目录（相对于 book.toml 的路径）
+# src 默认为 "src"，此处显式声明
+src = "src"
+
+# --- 构建配置 ---
+[build]
+# 构建输出目录（页面生成到哪里）
+build-dir = "book"
+# 是否在每次渲染前先清理输出目录（建议开启，避免旧文件残留）
+create-missing = true
+# 为非 md 文件（如图片、字体）创建符号链接而非复制，节省磁盘空间
+# use-default-preprocessors = true  # 默认启用 links / index 预处理器
+
+# --- 渲染器配置 ---
+[output.html]
+# 是否在 HTML 中嵌入数学公式宏（KaTeX）
+mathjax-support = false
+# 是否启用数学公式支持（KaTeX / MathJax）
+# mathjax-support 已在上面设置，此处不再重复
+# 用于 Google Analytics 的跟踪 ID
+# google-analytics = "UA-XXXXXXXXX-Y"
+additional-css = ["theme/tokyo-night-storm.css"]
+
+# 侧边栏 / 章节图标：默认不显示
+[output.html.fold]
+# fold level: 折叠侧边栏中超过此层级的章节（0 表示全部展开）
+level = 0
+
+# --- 可选：打印端 PDF 渲染配置 ---
+# [output.html.print]
+# enable = true  # 是否在页面右上角显示打印按钮
+
+# --- 搜索功能 ---
+[output.html.search]
+# 是否启用搜索
+enable = true
+# 搜索结果数量上限
+limit-results = 20
+# 是否在搜索结果中高亮关键词
+use-boolean-and = true
+# 是否对搜索结果中的词进行词干分析（对中文无效）
+# boost-hierarchy = true
+
+# --- 侧边栏 ---
+[output.html.playground]
+# 是否在代码块右上角显示「运行」按钮（需要 Rust 在线 Playground）
+runnable = false
+
+# --- 重定向（示例）---
+# [[output.html.redirect]]
+# "/old-page.html" = "/new-page.html"
